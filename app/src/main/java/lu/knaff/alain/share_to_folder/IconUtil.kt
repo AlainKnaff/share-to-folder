@@ -99,7 +99,7 @@ class IconUtil {
             return File(iconsDir, uid.toString())
         }
 
-        fun getBitmapForShareTarget(ctx: Context, target: ShareTarget) : Bitmap {
+        fun getBitmapForShareTarget(ctx: Context, target: ShareTarget) : Bitmap? {
             val destination = getIconFile(ctx, target.uid, false)
             var bitmap : Bitmap? = null
             try {
@@ -110,8 +110,8 @@ class IconUtil {
             }
             if(bitmap == null) {
                 val treeUri = target.uri.toUri()
-                val authority = treeUri.authority!!
-                bitmap = getBitmapForAuthority(ctx, authority)
+                val authority = treeUri.authority
+                bitmap = authority?.let { getBitmapForAuthority(ctx, it) }
             }
             return bitmap
         }

@@ -67,7 +67,7 @@ class ShareReceiver : AppCompatActivity(), CoroutineScope by MainScope()  {
 
             var bits = IconUtil.getBitmapForShareTarget(applicationContext, st)
 
-            val icon = IconCompat.createWithBitmap(bits)
+            val icon = bits?.let(IconCompat::createWithBitmap)
 
             val shortcutInfo =
                 ShortcutInfoCompat.Builder(applicationContext, uriString)

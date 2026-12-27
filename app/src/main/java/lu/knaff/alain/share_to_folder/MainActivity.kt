@@ -175,7 +175,7 @@ class MainActivity : ComponentActivity() {
             val shareTarget=shareTargets[position]
 
             val treeUri = shareTarget.uri.toUri()
-            val authority = treeUri.authority!!
+            val authority = treeUri.authority
             val docIdEncoded = treeUri.lastPathSegment
             val docId = Uri.decode(docIdEncoded)
 
@@ -185,7 +185,7 @@ class MainActivity : ComponentActivity() {
                 .icon
                 .setImageBitmap(IconUtil.getBitmapForShareTarget(this@MainActivity,
                                                                  shareTarget))
-            holder.icon.contentDescription = authority
+            holder.icon.contentDescription = authority ?: "badUri"
             holder.shareTarget=shareTarget
             restyleHolder(holder, shareTarget)
             holder.rem_preauth.setOnClickListener()

@@ -1,0 +1,1 @@
+Do not crash if there are mal-formed share targets
